@@ -6,13 +6,13 @@ import { Navbar } from "@/components/layout/Navbar";
 const entryOptions = [
   {
     eyebrow: "For the people who keep it moving",
-    title: "Enter as admin",
+    title: "Log in as admin",
     description: "Manage productions, events, media, and the club archive.",
     href: "/admin/login",
   },
   {
     eyebrow: "For the Ankahi community",
-    title: "Enter as other",
+    title: "Log in as others",
     description: "Access the member space and stay close to the work.",
     href: "/enter/others",
   },
@@ -26,7 +26,7 @@ export default function EnterPage() {
         <Container className="w-full">
           <div className="mx-auto max-w-4xl">
             <p className="text-xs uppercase tracking-[0.3em] text-theatre-red-bright">The door is open</p>
-            <h1 className="mt-5 max-w-3xl font-display text-7xl leading-[.82] tracking-[-0.06em] sm:text-9xl">Enter Ankahi.</h1>
+            <h1 className="mt-5 max-w-3xl font-display text-7xl leading-[.82] tracking-[-0.06em] sm:text-9xl">Log in to Ankahi.</h1>
             <p className="mt-8 max-w-md text-sm leading-7 text-paper-muted">Choose the space that belongs to you. The stage is public; what happens behind it is for the people who make it.</p>
             <div className="mt-14 grid gap-4 md:grid-cols-2">
               {entryOptions.map((option, index) => <Link key={option.href} href={option.href} className="group relative flex min-h-72 flex-col justify-between border border-paper/20 bg-ink-soft p-7 transition-colors duration-500 hover:border-theatre-red hover:bg-theatre-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-theatre-red sm:p-9">

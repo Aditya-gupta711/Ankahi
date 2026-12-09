@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { FilmGallery } from "@/components/sections/FilmGallery";
 
-export const metadata = { title: "Film", description: "Ankahi's photographic and visual archive." };
+export const metadata = { title: "Gallery", description: "Ankahi's photographic gallery." };
 export const dynamic = "force-dynamic";
 
 const extensions = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
