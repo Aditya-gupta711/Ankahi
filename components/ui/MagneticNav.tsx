@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 type NavItem = { label: string; href: string };
 
@@ -46,15 +46,28 @@ function MagneticNavItem({ item, mouseX, reducedMotion }: { item: NavItem; mouse
 export function MagneticNav({ items }: { items: NavItem[] }) {
   const mouseX = useMotionValue(Number.POSITIVE_INFINITY);
   const reducedMotion = useReducedMotion() ?? false;
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const activeItem = items.find((item) => pathname === item.href);
 
   return (
-    <nav
-      aria-label="Primary navigation"
-      onMouseMove={reducedMotion ? undefined : (event) => mouseX.set(event.clientX)}
-      onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
-      className="flex min-w-0 flex-1 items-center justify-end gap-[clamp(0.55rem,2.3vw,2.5rem)] whitespace-nowrap"
-    >
-      {items.map((item) => <MagneticNavItem key={item.href} item={item} mouseX={mouseX} reducedMotion={reducedMotion} />)}
-    </nav>
+    <>
+      <nav
+        aria-label="Primary navigation"
+        onMouseMove={reducedMotion ? undefined : (event) => mouseX.set(event.clientX)}
+        onMouseLeave={() => mouseX.set(Number.POSITIVE_INFINITY)}
+        className="hidden min-w-0 flex-1 items-center justify-end gap-[clamp(0.55rem,2.3vw,2.5rem)] whitespace-nowrap sm:flex"
+      >
+        {items.map((item) => <MagneticNavItem key={item.href} item={item} mouseX={mouseX} reducedMotion={reducedMotion} />)}
+      </nav>
+      <div className="relative sm:hidden">
+        <button type="button" aria-expanded={open} aria-controls="mobile-primary-navigation" onClick={() => setOpen((current) => !current)} className="flex items-center gap-2 border border-paper/25 px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-paper">
+          Menu <span aria-hidden="true" className={`text-base leading-none transition-transform duration-300 ${open ? "rotate-45" : ""}`}>+</span>
+        </button>
+        <nav id="mobile-primary-navigation" aria-label="Primary navigation" className={`absolute right-0 top-[calc(100%+1rem)] w-[min(80vw,18rem)] origin-top border border-paper/15 bg-ink/98 p-3 shadow-2xl transition-all duration-300 ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"}`}>
+          {items.map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)} className={`block border-b border-paper/10 px-3 py-4 text-xs font-semibold uppercase tracking-[0.18em] last:border-b-0 ${pathname === item.href ? "text-paper" : "text-paper-muted"}`}>{item.label}</Link>)}
+        </nav>
+      </div>
+    </>
   );
 }
