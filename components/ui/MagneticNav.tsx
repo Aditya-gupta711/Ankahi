@@ -13,6 +13,11 @@ function MagneticNavItem({ item, mouseX, reducedMotion }: { item: NavItem; mouse
   const ref = useRef<HTMLAnchorElement>(null);
   const pathname = usePathname();
   const active = pathname === item.href;
+  const handleHashNavigation = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!item.href.includes("#")) return;
+    event.preventDefault();
+    window.location.href = item.href;
+  };
 
   const distance = useTransform(mouseX, (value) => {
     if (!ref.current || !Number.isFinite(value)) return 999;
@@ -27,6 +32,7 @@ function MagneticNavItem({ item, mouseX, reducedMotion }: { item: NavItem; mouse
       <Link
         ref={ref}
         href={item.href}
+        onClick={handleHashNavigation}
         aria-current={active ? "page" : undefined}
         className={`relative block px-0 py-3 text-[clamp(9px,1.15vw,12px)] font-semibold uppercase tracking-[clamp(0.08em,0.3vw,0.18em)] transition-colors duration-300 ${active ? "text-paper" : "text-paper-muted hover:text-paper"}`}
       >
@@ -48,7 +54,6 @@ export function MagneticNav({ items }: { items: NavItem[] }) {
   const reducedMotion = useReducedMotion() ?? false;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const activeItem = items.find((item) => pathname === item.href);
 
   return (
     <>
@@ -65,7 +70,7 @@ export function MagneticNav({ items }: { items: NavItem[] }) {
           Menu <span aria-hidden="true" className={`text-base leading-none transition-transform duration-300 ${open ? "rotate-45" : ""}`}>+</span>
         </button>
         <nav id="mobile-primary-navigation" aria-label="Primary navigation" className={`absolute right-0 top-[calc(100%+1rem)] w-[min(80vw,18rem)] origin-top border border-paper/15 bg-ink/98 p-3 shadow-2xl transition-all duration-300 ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"}`}>
-          {items.map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)} className={`block border-b border-paper/10 px-3 py-4 text-xs font-semibold uppercase tracking-[0.18em] last:border-b-0 ${pathname === item.href ? "text-paper" : "text-paper-muted"}`}>{item.label}</Link>)}
+          {items.map((item) => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={(event) => { setOpen(false); if (item.href.includes("#")) { event.preventDefault(); window.location.href = item.href; } }} className={`block border-b border-paper/10 px-3 py-4 text-xs font-semibold uppercase tracking-[0.18em] last:border-b-0 ${pathname === item.href ? "text-paper" : "text-paper-muted"}`}>{item.label}</Link>)}
         </nav>
       </div>
     </>

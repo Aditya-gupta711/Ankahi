@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { MediaItem } from "@/types/content";
+import { ImageWithSkeleton } from "@/components/ui/ImageWithSkeleton";
 
 export function Hero({ slides, title = "Ankahi", subtitle = "IIT Delhi · Dramatics Club", description = "A stage for the stories that refuse to stay unspoken." }: { slides: MediaItem[]; title?: string; subtitle?: string; description?: string }) {
   const [active, setActive] = useState(0);
@@ -26,7 +26,7 @@ export function Hero({ slides, title = "Ankahi", subtitle = "IIT Delhi · Dramat
     <section className="relative isolate flex min-h-[calc(100svh-5rem)] items-end overflow-hidden bg-ink text-paper" aria-label="Ankahi Stage">
       {slides.map((slide, index) => (
         <div key={slide.id} className={`absolute inset-0 -z-10 transition-opacity duration-[1600ms] ease-in-out ${index === active ? "opacity-100" : "opacity-0"}`} aria-hidden={index !== active}>
-          <Image src={slide.src} alt={slide.alt} fill priority={index === 0} sizes="100vw" className="object-cover object-center" />
+          <ImageWithSkeleton src={slide.src} alt={slide.alt} fill priority={index === 0} sizes="100vw" className="object-cover object-center" />
         </div>
       ))}
       <div className="absolute inset-0 -z-[5] bg-gradient-to-t from-black/70 via-black/15 to-black/25" />
