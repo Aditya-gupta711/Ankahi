@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/Container";
 import { MagneticNav } from "@/components/ui/MagneticNav";
 
 const links = [
-  { label: "Stage", href: "/" }, { label: "Productions", href: "/productions" }, { label: "Team", href: "/cast" }, { label: "Gallery", href: "/film" }, { label: "Log in", href: "/enter" },
+  { label: "Stage", href: "/" }, { label: "Productions", href: "/productions" }, { label: "Calendar", href: "/productions#calendar" }, { label: "Team", href: "/cast" }, { label: "Gallery", href: "/film" }, { label: "Log in", href: "/enter" },
 ];
 
 export function Navbar() {

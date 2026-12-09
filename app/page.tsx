@@ -7,8 +7,6 @@ import { UpcomingEvents } from "@/components/sections/UpcomingEvents";
 import { getPublishedEvents } from "@/lib/cms/public";
 import { heroSlides } from "@/data/content/home";
 
-export const dynamic = "force-dynamic";
-
 export default async function Page() {
   const rows = await getPublishedEvents();
   const events = rows.map((event) => ({ id: event.id, title: event.title, date: event.event_date, time: event.start_time?.slice(0, 5), venue: event.location ?? undefined, description: event.description, poster: event.image?.public_url }));

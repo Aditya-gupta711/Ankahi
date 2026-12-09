@@ -113,6 +113,8 @@
 
 html { scroll-behavior: smooth; }
 
+#calendar { scroll-margin-top: 6rem; }
+
 body {
   margin: 0;
   background: var(--color-ink);

@@ -1,12 +1,13 @@
-import { createClient } from "@/lib/supabase/server";
+import { unstable_cache } from "next/cache";
+import { createPublicClient } from "@/lib/supabase/public";
 
 function isTemporaryConnectionFailure(message: string) {
   return message.includes("fetch failed") || message.includes("EACCES") || message.includes("ECONN");
 }
 
-export async function getPublishedEvents() {
+async function queryPublishedEvents() {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase.from("events").select("*, image:media!image_media_id(public_url, alt_text)").eq("status", "published").order("event_date").order("display_order");
     if (error) throw error;
     return data ?? [];
@@ -17,9 +18,11 @@ export async function getPublishedEvents() {
   }
 }
 
-export async function getPublishedCalendarEntries() {
+export const getPublishedEvents = unstable_cache(queryPublishedEvents, ["published-events"], { revalidate: 60, tags: ["published-events"] });
+
+async function queryPublishedCalendarEntries() {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const { data, error } = await supabase.from("calendar_entries").select("id, title, event_date, start_time, end_time, location, description").eq("status", "published").order("event_date").order("display_order");
     if (error) throw error;
     return data ?? [];
@@ -29,3 +32,5 @@ export async function getPublishedCalendarEntries() {
     return [];
   }
 }
+
+export const getPublishedCalendarEntries = unstable_cache(queryPublishedCalendarEntries, ["published-calendar"], { revalidate: 60, tags: ["published-calendar"] });
